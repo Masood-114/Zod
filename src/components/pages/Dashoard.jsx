@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Card, CardContent, CardHeader } from "../../components/ui/card";
+import { Card, CardContent, CardHeader } from "../ui/card";
 import {
   Table,
   TableBody,
@@ -7,15 +7,11 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../../components/ui/table";
-import { Checkbox } from "../../components/ui/checkbox";
+} from "../ui/table";
+import { Checkbox } from "../ui/checkbox";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchPunkApi } from "./dashboardSlice";
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "../../components/ui/avatar";
+import { fetchPunkApi } from "../../app/dashboardSlice";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import {
   Pagination,
   PaginationContent,
@@ -23,29 +19,31 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "../../components/ui/pagination";
+} from "../ui/pagination";
 
 import {
   toggleSelectedRow,
   deleteSelectedRow,
   toggleSelectedRowAll,
   setSearchItem,
-} from "../dashboard/dashboardSlice";
-import { Button } from "../../components/ui/button";
+} from "../../app/dashboardSlice";
+import { Button } from "../ui/button";
+import useDebounce from "../../hook/debounce";
 
 const Dashoard = () => {
   const dispatch = useDispatch();
   const { data, selectedRow, searchItem } = useSelector(
     (state) => state.dashboard
   );
+  const deBounceValue = useDebounce(searchItem);
   const [page, setPage] = useState(1);
   const displayData =
-    searchItem.trim() === ""
+    deBounceValue.trim() === ""
       ? data
       : data.filter((item) =>
-          item.title.toLowerCase().includes(searchItem.toLowerCase())
+          item.title.toLowerCase().includes(deBounceValue.toLowerCase())
         );
-  const itemsPerPage = 5;
+  const itemsPerPage = 9;
   const startIndex = (page - 1) * itemsPerPage;
   const currentData = displayData.slice(startIndex, startIndex + itemsPerPage);
   const totalPage = Math.ceil(displayData.length / itemsPerPage);
@@ -56,18 +54,24 @@ const Dashoard = () => {
   }, [dispatch]);
 
   return (
-    <div className="flex p-6">
-      <Card>
+    <div
+      className="flex justify-center fixed inset-0 bg-cover bg-center p-6 "
+      style={{
+        backgroundImage: "url('/pic2.avif')",
+      }}
+    >
+      <Card className={"flex w-full"}>
         <CardHeader>Product List </CardHeader>
         <CardContent>
           <div className="flex justify-evenly">
             <input
               type="text"
               placeholder="Search"
-              className="border p-2 rounded mb-4 w-full"
+              className="border p-2 rounded mb-4 w-120"
               onChange={(e) => dispatch(setSearchItem(e.target.value))}
             ></input>
             <Button
+              className={"h-10"}
               variant="destructive"
               disabled={selectedRow.length === 0}
               onClick={() => dispatch(deleteSelectedRow())}
@@ -104,7 +108,9 @@ const Dashoard = () => {
                       }
                     />
                   </TableCell>
-                  <TableCell className="font-medium">{item.title}</TableCell>
+                  <TableCell className="font-medium max-w-[250px] truncate">
+                    {item.title}
+                  </TableCell>
 
                   <TableCell className="text-muted-foreground">
                     {item.price}

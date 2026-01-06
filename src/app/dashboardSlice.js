@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { fetchData } from "../../api/punkApi";
+import { fetchData } from "../api/punkApi";
 export const fetchPunkApi = createAsyncThunk(
   "dashBoardSlice/fetchPunkApi",
   async () => {
@@ -21,7 +21,6 @@ const dashBoardSlice = createSlice({
   reducers: {
     toggleSelectedRowAll: (state, action) => {
       const currentPageIds = action.payload;
-      console.log(currentPageIds);
       const allSelect = currentPageIds.every((id) =>
         state.selectedRow.includes(id)
       );
@@ -53,7 +52,6 @@ const dashBoardSlice = createSlice({
       state.selectedRow = [];
     },
     setSearchItem: (state, action) => {
-      
       state.searchItem = action.payload;
     },
   },

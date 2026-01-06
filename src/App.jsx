@@ -1,18 +1,14 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
 import "./App.css";
-import LogIn from "./features/auth/LogIn";
+import LogIn from "./components/pages/LogIn";
 import { Routes, Route } from "react-router-dom";
-import ForgetPassword from "./features/auth/ForgetPassword";
-import Register from "./features/auth/Register";
-import Home from "./pages/Home";
-import Dashoard from "./features/dashboard/Dashoard";
-
+import ForgetPassword from "./components/pages/ForgetPassword";
+import Register from "./components/pages/Register";
+import Home from "./components/pages/Home";
+import Dashoard from "./components/pages/Dashoard";
 function App() {
   return (
     <>
-      <div className=" flex items-center justify-center  min-h-screen bg-gray-100">
+      <div>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<LogIn />} />

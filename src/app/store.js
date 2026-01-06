@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import dasboardReducer from "../features/dashboard/dashboardSlice";
+import dasboardReducer from "../app/dashboardSlice";
 const store = configureStore({
   reducer: {
     dashboard: dasboardReducer,
